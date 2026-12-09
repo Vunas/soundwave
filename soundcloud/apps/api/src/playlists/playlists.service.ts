@@ -1,4 +1,9 @@
-import { Injectable } from '@nestjs/common';
+import {
+  ConflictException,
+  ForbiddenException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { CreatePlaylistDto } from './dto/create-playlist.dto';
 import { UpdatePlaylistDto } from './dto/update-playlist.dto';
 import { PrismaService } from 'src/prisma/prisma.service';
@@ -136,25 +141,40 @@ export class PlaylistsService {
       include: { tracks: true },
     });
 
-    if (!playlist || playlist.userId !== userId) {
-      throw new Error('Playlist not found or access denied');
+    if (!playlist) {
+      throw new NotFoundException('Playlist không tồn tại');
+    }
+
+    if (playlist.userId !== userId) {
+      throw new ForbiddenException('Bạn không có quyền chỉnh sửa playlist này');
     }
 
     // Check if track already exists
     const exists = playlist.tracks.some((t) => t.trackId === trackId);
     if (exists) {
-      throw new Error('Track already in playlist');
+      throw new ConflictException('Bài hát đã có trong playlist');
     }
 
     const order = playlist.tracks.length + 1;
 
-    return this.prisma.playlistTrack.create({
-      data: {
-        playlistId,
-        trackId,
-        order,
-      },
-    });
+    try {
+      return await this.prisma.playlistTrack.create({
+        data: {
+          playlistId,
+          trackId,
+          order,
+        },
+      });
+    } catch (error) {
+      if (
+        error instanceof Prisma.PrismaClientKnownRequestError &&
+        error.code === 'P2002'
+      ) {
+        throw new ConflictException('Bài hát đã có trong playlist');
+      }
+
+      throw error;
+    }
   }
 
   async removeTrack(userId: string, playlistId: string, trackId: string) {

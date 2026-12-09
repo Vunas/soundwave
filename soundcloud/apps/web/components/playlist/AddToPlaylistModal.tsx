@@ -161,12 +161,12 @@ export function AddToPlaylistModal() {
                     className="flex items-center justify-between p-2 hover:bg-[#333] rounded cursor-pointer group transition-colors"
                   >
                     <div className="flex items-center gap-3 overflow-hidden">
-                      <div className="w-10 h-10 bg-gray-700 rounded flex-shrink-0 flex items-center justify-center text-xs text-gray-400 overflow-hidden">
+                      <div className="relative w-10 h-10 bg-gray-700 rounded flex-shrink-0 flex items-center justify-center text-xs text-gray-400 overflow-hidden">
                         {playlist.tracks?.[0]?.track?.imagePath ? (
                           <Image
                             src={playlist.tracks[0].track.imagePath}
                             alt={playlist.title}
-                            className="w-full h-full object-cover"
+                            className="pointer-events-none object-cover"
                             fill
                           />
                         ) : (
@@ -194,7 +194,7 @@ export function AddToPlaylistModal() {
                       <Button
                         size="sm"
                         variant="outline"
-                        className="opacity-0 group-hover:opacity-100 transition-opacity border-gray-600 hover:bg-[#f50] hover:text-white hover:border-[#f50] text-gray-300 h-8 text-xs"
+                        className="relative z-10 opacity-0 group-hover:opacity-100 transition-opacity border-gray-600 hover:bg-[#f50] hover:text-white hover:border-[#f50] text-gray-300 h-8 text-xs"
                         onClick={() => handleAddToPlaylist(playlist.id)}
                       >
                         Add

@@ -39,6 +39,66 @@ export async function seedUsers(prisma: PrismaClient) {
         name: "Aria Listener",
         email: "aria@soundwave.com",
       },
+      {
+        id: "user_listener_01",
+        name: "Mai Anh",
+        email: "listener01@soundwave.test",
+      },
+      {
+        id: "user_listener_02",
+        name: "Gia Huy",
+        email: "listener02@soundwave.test",
+      },
+      {
+        id: "user_listener_03",
+        name: "Bảo Ngọc",
+        email: "listener03@soundwave.test",
+      },
+      {
+        id: "user_listener_04",
+        name: "Đức Minh",
+        email: "listener04@soundwave.test",
+      },
+      {
+        id: "user_listener_05",
+        name: "Khánh Linh",
+        email: "listener05@soundwave.test",
+      },
+      {
+        id: "user_listener_06",
+        name: "Tuấn Kiệt",
+        email: "listener06@soundwave.test",
+      },
+      {
+        id: "user_listener_07",
+        name: "Hà My",
+        email: "listener07@soundwave.test",
+      },
+      {
+        id: "user_listener_08",
+        name: "Quang Vinh",
+        email: "listener08@soundwave.test",
+      },
+      {
+        id: "user_listener_09",
+        name: "Yến Nhi",
+        email: "listener09@soundwave.test",
+      },
+      {
+        id: "user_listener_10",
+        name: "Hoàng Nam",
+        email: "listener10@soundwave.test",
+      },
+      {
+        id: "user_listener_11",
+        name: "Thảo Vy",
+        email: "listener11@soundwave.test",
+      },
+      {
+        id: "user_listener_12",
+        name: "Phúc An",
+        email: "listener12@soundwave.test",
+      },
     ],
     skipDuplicates: true,
   });

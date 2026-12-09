@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAuthModal } from "@/hooks/use-auth-modal";
 import { useAuth } from "./contexts/AuthContext";
@@ -11,7 +11,7 @@ import LandingHero from "@/components/home/LandingHero";
 import TrendingSection from "@/components/home/TrendingSection";
 import JoinSection from "@/components/home/JoinSection";
 
-export default function HomePage() {
+function HomePageContent() {
   const authModal = useAuthModal();
   const handleAuth = () => {
     return authModal.onOpen();
@@ -55,5 +55,13 @@ export default function HomePage() {
         <p>&copy; 2024 SoundWave. All rights reserved.</p>
       </footer>
     </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense fallback={<Spinner fullscreen />}>
+      <HomePageContent />
+    </Suspense>
   );
 }

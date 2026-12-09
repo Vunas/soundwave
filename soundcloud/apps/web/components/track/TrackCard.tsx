@@ -17,7 +17,9 @@ import { toast } from "sonner";
 import { useAuthModal } from "@/hooks/use-auth-modal";
 
 interface TrackCardProps {
-  track: Prisma.TrackGetPayload<{ include: { user: true; likes: true } }>;
+  track: Prisma.TrackGetPayload<{ include: { user: true } }> & {
+    likes?: Prisma.LikeGetPayload<{ select: { userId: true } }>[];
+  };
 }
 
 export function TrackCard({ track }: TrackCardProps) {

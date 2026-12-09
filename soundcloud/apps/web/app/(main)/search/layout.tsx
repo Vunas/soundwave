@@ -1,10 +1,11 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams, usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Footer } from "../home/_components/Footer"; 
-export default function SearchLayout({
+function SearchLayoutContent({
   children,
 }: {
   children: React.ReactNode;
@@ -96,5 +97,17 @@ export default function SearchLayout({
       {/* Footer nằm dưới cùng */}
       <Footer />
     </div>
+  );
+}
+
+export default function SearchLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-white dark:bg-[#121212]" />}>
+      <SearchLayoutContent>{children}</SearchLayoutContent>
+    </Suspense>
   );
 }

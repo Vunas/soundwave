@@ -391,9 +391,9 @@ export function Navbar() {
 
             <div className="hidden md:flex items-center h-full">
               <NavLink href="/home">Home</NavLink>
-              <ProtectedLink href="/feed">
+              {/* <ProtectedLink href="/feed">
                 Feed
-              </ProtectedLink>
+              </ProtectedLink> */}
 
               {/* 3. LIBRARY: Cần bảo vệ */}
               <ProtectedLink href="/library">
